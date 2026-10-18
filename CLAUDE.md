@@ -1,5 +1,35 @@
 # CLAUDE.md
 
+## Shared agent resource policy
+
+Before delegation or review, read
+`/Volumes/CodexVault/.codex/agent-resource-policy.md` on this host (versioned in
+`Sancerio/agent-settings`, `codex/agent-resource-policy.md`). Its spending rules
+apply to all repo instructions, skills, CLI launches, and resumptions:
+
+- Work solo by default. At most two delegated model jobs may be active across
+  projects on this host/account, including CLI jobs, subagents, and reviewers.
+  Check the combined count before each launch; wait if it is unknown or full.
+  Delegated jobs must not launch further model jobs.
+- Count review rounds per deliverable across sessions and tools. A required
+  reviewer pair on one candidate revision is one round. Checkpoint after round
+  two with revision, remaining blockers, fixes/repeats, model/effort, available
+  usage evidence, and the next bounded step. A third round may check concrete
+  fixes; obtain explicit user authorization before round four. Broad permission
+  to finish and a fresh session do not reset or waive this checkpoint.
+- Choose effort by risk: low for routine work, medium for material work, high
+  for high-risk work, and xhigh only for a documented critical/unresolved reason
+  or a stricter project requirement. Do not default to max/ultra.
+- Required safety reviews, reviewer identities/independence, model pins,
+  validation, and release gates remain binding. Stricter safety effort wins;
+  schedule required reviews within the cap. If the budget is exhausted, leave
+  unmet gates blocking completion and report the next required action. An
+  instruction to review until clean does not authorize unlimited rounds.
+
+If the shared file is unavailable, apply the limits above and report the missing
+policy source; do not infer an exemption. These instructions are not a runtime
+account-wide lock. Do not restart or interrupt existing sessions to apply them.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Development Commands
